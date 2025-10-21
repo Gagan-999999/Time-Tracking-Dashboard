@@ -1,0 +1,347 @@
+:root {
+  /* ### Primary */
+  --Purple_600: hsl(246, 80%, 60%);
+  --work-title: hsl(15, 100%, 70%);
+  --play-title: hsl(195, 74%, 62%);
+  --study-title: hsl(348, 100%, 68%);
+  --exercise-title: hsl(145, 58%, 55%);
+  --social-title: hsl(264, 64%, 52%);
+  --self-care-title: hsl(43, 84%, 65%);
+
+  /* ### Neutral */
+  --Navy_950: hsl(226, 43%, 10%);
+  --Navy_900: hsl(235, 46%, 20%);
+  --Navy_900_light: oklch(from var(--Navy_900) calc(l + 0.1) c h);
+  --Purple_500: hsl(235, 45%, 61%);
+  --Navy_200: hsl(236, 100%, 87%);
+  --white: hsl(0, 100%, 100%);
+
+  /* font size and weights */
+  --font-rubik: "Rubik", sans-serif;
+  --fw-300: 300;
+  --fw-400: 400;
+  --fw-500: 500;
+
+  /* common-space-tokens */
+  --space-05: 0.5rem;
+  --space-1: 1rem;
+  --space-015: 1.5rem;
+  --space-2: 2rem;
+  --space-3: 3rem;
+  --space-4: 4rem;
+}
+
+/* ------------------------------- RESET ---------------------------  */
+html {
+  box-sizing: border-box;
+  text-size-adjust: none;
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  font-size: 62.5%;
+}
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+}
+
+/* Set core body defaults */
+body {
+  line-height: 1.5;
+}
+
+/* Remove default margins */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+* {
+  margin: 0;
+}
+
+/* Set shorter line heights on headings and interactive elements */
+h1,
+h2,
+h3,
+h4,
+button,
+input,
+label {
+  line-height: 1.1;
+}
+
+/* Balance text wrapping on headings */
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+}
+
+/* A elements that don't have a class get default styles */
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+  color: currentColor;
+}
+
+/* Make images easier to work with */
+img {
+  display: block;
+  max-width: 100%;
+  font-style: italic;
+}
+
+/* Inherit fonts for inputs and buttons */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Make sure textareas without a rows attribute are not tiny */
+textarea:not([rows]) {
+  min-height: 10em;
+}
+
+/* Anything that has been anchored to should have extra scroll margin */
+:target {
+  scroll-margin-block: 5ex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Smooth scroll */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+button {
+  cursor: pointer;
+}
+/* ------------------ Layout and components ----------------- */
+
+body {
+  font-family: var(--font-rubik);
+  font-weight: var(--fw-300);
+  color: var(--Navy_200);
+  background-color: var(--Navy_950);
+  font-size: clamp(1.75rem, 4.8vw, 1.9rem);
+  padding-inline: clamp(var(--space-2), 5.33vw, var(--space-3));
+  padding-block: 6rem;
+  min-height: 100vh;
+  align-content: center;
+}
+.container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin-inline: auto;
+  max-width: 120rem;
+}
+.profile-card,
+.activity__content {
+  background-color: var(--Navy_900);
+}
+
+.profile-card,
+.activity {
+  container-type: inline-size;
+}
+.activity {
+  container-name: activity;
+}
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.profile-card__header {
+  background-color: var(--Purple_600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-015);
+  padding: var(--space-3);
+
+  .profile_img_container {
+    width: clamp(7rem, 5.35vw, 8rem);
+    flex-shrink: 0;
+    border: 0.3rem solid wheat;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+}
+.profile_label {
+  font-size: 0.9em;
+}
+.profile_name {
+  font-size: clamp(2.5rem, 6.66vw, 3rem);
+  font-weight: var(--fw-300);
+}
+.report-nav,
+.activity__header,
+.activity_hours {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-05);
+}
+.report-nav,
+.activity__content {
+  padding: clamp(var(--space-2), 5.33vw, var(--space-3));
+}
+.report-nav {
+  width: 100%;
+  max-width: 40rem;
+  align-self: center;
+}
+.activity__content {
+  padding-block: var(--space-3);
+  transition: all 200ms ease;
+  &:hover {
+    background-color: var(--Navy_900_light);
+  }
+}
+.report-btn,
+.activity_menu_btn {
+  border: none;
+  outline: none;
+  background-color: transparent;
+}
+.report-btn {
+  transition: all 250ms ease;
+  color: var(--Purple_500);
+  font-weight: var(--fw-400);
+
+  &:hover,
+  &:focus-visible {
+    transform: scale(1.1);
+    color: var(--Navy_200);
+  }
+  &.pressed {
+    color: var(--white);
+  }
+}
+.activity_menu_btn {
+  &:hover,
+  &:focus-visible {
+    filter: brightness(0) invert(1);
+  }
+}
+.activity,
+.profile-card,
+.activity__content,
+.profile-card__header {
+  border-radius: var(--space-015);
+  overflow: hidden;
+}
+.activities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+  gap: var(--space-3);
+}
+.activity {
+  position: relative;
+  padding-block-start: var(--space-4);
+}
+.activity__content {
+  position: relative;
+  z-index: 999;
+}
+.activity-icon {
+  position: absolute;
+  top: calc(-1 * var(--space-1));
+  right: var(--space-1);
+  z-index: 1;
+}
+.activity__title {
+  font-size: 1.1em;
+  font-weight: var(--fw-400);
+}
+.activity-current {
+  font-size: clamp(3.4rem, 9.06vw, 4.5rem);
+}
+.activity-previous {
+  font-size: 0.9em;
+  font-weight: var(--fw-400);
+}
+.profile_name,
+.activity__title,
+.activity-current {
+  color: var(--white);
+}
+
+/* ----------------------- QUERIES --------------------- */
+@container (width <= 30rem) {
+  .profile-card__header,
+  .report-nav,
+  .activity_hours {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+/* at 580vw */
+@media screen and (min-width: 36.25em) {
+  @container (width <= 35.5rem) {
+    .activity_hours {
+      flex-direction: column;
+      align-items: start;
+    }
+  }
+}
+/* at 900vw */
+@media screen and (min-width: 56.25em) {
+  .container {
+    grid-template-columns: minmax(22rem, 27.75rem) 1fr;
+  }
+  .profile_name {
+    font-size: clamp(3rem, 3.33vw, 4rem);
+  }
+  .activity {
+    padding-block-start: clamp(var(--space-4), 4.4vw, 4.8rem);
+  }
+  .activity__header {
+    padding-block-end: clamp(1.5rem, 1.6vw, 3rem);
+  }
+  .activity-current {
+    font-size: clamp(4.5rem, 5vw, 5.5rem);
+    line-height: 1;
+  }
+  .profile_text {
+    padding-block: clamp(0.5rem, 0.55vw, 3rem);
+  }
+  .report-nav {
+    gap: var(--space-1);
+  }
+  .activity_hours {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+/* at 1160 */
+@media screen and (min-width: 72.75em) {
+  .profile-card__header {
+    flex-grow: 1;
+  }
+}

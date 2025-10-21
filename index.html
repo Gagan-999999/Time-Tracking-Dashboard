@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="description" content="xyz" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Frontend Mentor | Time tracking dashboard</title>
+  </head>
+  <body>
+    <main class="container">
+      <!-- ACTIVITY CARD -->
+      <section class="profile-card" aria-label="Profile card">
+        <header class="profile-card__header">
+          <div class="profile_img_container">
+            <img
+              src="images/image-jeremy.png"
+              alt="Portrait of Jeremy Robson"
+              class="profile_img"
+            />
+          </div>
+          <div class="profile_text">
+            <p class="profile_label">Report for</p>
+            <h1 class="profile_name">Jeremy Robson</h1>
+          </div>
+        </header>
+        <nav class="report-nav" aria-label="Select time range">
+          <button class="report-btn" aria-pressed="false" data-period="daily">
+            Daily
+          </button>
+          <button
+            class="report-btn pressed"
+            aria-pressed="true"
+            data-period="weekly"
+          >
+            Weekly
+          </button>
+          <button class="report-btn" aria-pressed="false" data-period="monthly">
+            Monthly
+          </button>
+        </nav>
+      </section>
+      <!--ACTIVITY SUMMARY  -->
+      <section class="activities" aria-label="Activity summary">
+        <!--Work activity  -->
+        <article aria-labelledby="work-title" class="activity">
+          <img
+            src="images/icon-work.svg"
+            alt=""
+            aria-hidden="true"
+            class="activity-icon"
+          />
+          <div class="activity__content">
+            <header class="activity__header">
+              <h2 id="work-title" class="activity__title">Work</h2>
+              <button
+                aria-label="More options for work"
+                class="activity_menu_btn"
+              >
+                <img src="images/icon-ellipsis.svg" alt="" aria-hidden="true" />
+              </button>
+            </header>
+            <p class="activity_hours">
+              <span class="activity-current"
+                ><span class="act-current">32</span>hrs</span
+              >
+              <span class="activity-previous"
+                >Last Week - <span class="act-previous">36</span>hrs</span
+              >
+            </p>
+          </div>
+        </article>
+
+        <!-- Play Activity -->
+        <article aria-labelledby="play-title" class="activity">
+          <img
+            src="images/icon-play.svg"
+            alt=""
+            aria-hidden="true"
+            class="activity-icon"
+          />
+          <div class="activity__content">
+            <header class="activity__header">
+              <h2 id="play-title" class="activity__title">Play</h2>
+              <button
+                aria-label="More options for play"
+                class="activity_menu_btn"
+              >
+                <img src="images/icon-ellipsis.svg" alt="" aria-hidden="true" />
+              </button>
+            </header>
+            <p class="activity_hours">
+              <span class="activity-current"
+                ><span class="act-current">10</span>hrs</span
+              >
+              <span class="activity-previous"
+                >Last Week - <span class="act-previous">8</span>hrs</span
+              >
+            </p>
+          </div>
+        </article>
+
+        <!-- Study Activity -->
+        <article aria-labelledby="study-title" class="activity">
+          <img
+            src="images/icon-study.svg"
+            alt=""
+            aria-hidden="true"
+            class="activity-icon"
+          />
+          <div class="activity__content">
+            <header class="activity__header">
+              <h2 id="study-title" class="activity__title">Study</h2>
+              <button
+                aria-label="More options for play"
+                class="activity_menu_btn"
+              >
+                <img src="images/icon-ellipsis.svg" alt="" aria-hidden="true" />
+              </button>
+            </header>
+            <p class="activity_hours">
+              <span class="activity-current"
+                ><span class="act-current">4</span>hrs</span
+              >
+              <span class="activity-previous"
+                >Last Week - <span class="act-previous">7</span>hrs</span
+              >
+            </p>
+          </div>
+        </article>
+
+        <!-- Exercise Activity -->
+        <article aria-labelledby="exercise-title" class="activity">
+          <img
+            src="images/icon-exercise.svg"
+            alt=""
+            aria-hidden="true"
+            class="activity-icon"
+          />
+          <div class="activity__content">
+            <header class="activity__header">
+              <h2 id="exercise-title" class="activity__title">Exercise</h2>
+              <button
+                aria-label="More options for play"
+                class="activity_menu_btn"
+              >
+                <img src="images/icon-ellipsis.svg" alt="" aria-hidden="true" />
+              </button>
+            </header>
+            <p class="activity_hours">
+              <span class="activity-current"
+                ><span class="act-current">4</span>hrs</span
+              >
+              <span class="activity-previous"
+                >Last Week - <span class="act-previous">5</span>hrs</span
+              >
+            </p>
+          </div>
+        </article>
+
+        <!-- Social Activity -->
+        <article aria-labelledby="social-title" class="activity">
+          <img
+            src="images/icon-social.svg"
+            alt=""
+            aria-hidden="true"
+            class="activity-icon"
+          />
+          <div class="activity__content">
+            <header class="activity__header">
+              <h2 id="social-title" class="activity__title">Social</h2>
+              <button
+                aria-label="More options for play"
+                class="activity_menu_btn"
+              >
+                <img src="images/icon-ellipsis.svg" alt="" aria-hidden="true" />
+              </button>
+            </header>
+            <p class="activity_hours">
+              <span class="activity-current"
+                ><span class="act-current">5</span>hrs</span
+              >
+              <span class="activity-previous"
+                >Last Week - <span class="act-previous">10</span>hrs</span
+              >
+            </p>
+          </div>
+        </article>
+
+        <!-- Self Care Activity -->
+        <article aria-labelledby="self-care-title" class="activity">
+          <img
+            src="images/icon-self-care.svg"
+            alt=""
+            aria-hidden="true"
+            class="activity-icon"
+          />
+          <div class="activity__content">
+            <header class="activity__header">
+              <h2 id="self-care-title" class="activity__title">Self Care</h2>
+              <button
+                aria-label="More options for play"
+                class="activity_menu_btn"
+              >
+                <img src="images/icon-ellipsis.svg" alt="" aria-hidden="true" />
+              </button>
+            </header>
+            <p class="activity_hours">
+              <span class="activity-current"
+                ><span class="act-current">2</span>hrs</span
+              >
+              <span class="activity-previous"
+                >Last Week - <span class="act-previous">2</span>hrs</span
+              >
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+    <script src="logic.js"></script>
+  </body>
+</html>
